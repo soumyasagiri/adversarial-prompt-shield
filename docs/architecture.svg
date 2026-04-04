@@ -1,124 +1,151 @@
-<svg width="800" height="620" viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" font-family="'SF Mono', 'Fira Code', monospace">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M2 1L8 5L2 9" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M2 1L8 5L2 9" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M2 1L8 5L2 9" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
+<svg width="740" height="520" viewBox="0 0 740 520" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 2L8 5L1 8" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+    <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#00000014"/>
+  </filter>
+</defs>
 
-  <!-- Background -->
-  <rect width="800" height="620" fill="#0a0c0f"/>
+<!-- Background -->
+<rect width="740" height="520" fill="#f8f9fa" rx="16"/>
 
-  <!-- Title -->
-  <text x="400" y="36" text-anchor="middle" fill="#e2e4e9" font-size="14" font-weight="500" letter-spacing="0.5">adversarial-prompt-shield — runtime architecture</text>
-  <text x="400" y="54" text-anchor="middle" fill="#6b7280" font-size="11">LLM01 · LLM02 · LLM04 · Sub-2ms · Zero ML dependencies · 11 LLM providers</text>
+<!-- Title -->
+<text x="370" y="32" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#111827" letter-spacing="0.3">adversarial-prompt-shield  —  detection pipeline</text>
 
-  <!-- USER INPUT -->
-  <rect x="290" y="70" width="220" height="44" rx="8" fill="#111318" stroke="#374151" stroke-width="1"/>
-  <text x="400" y="96" text-anchor="middle" fill="#9ca3af" font-size="12">User input</text>
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ROW 1: Inputs -->
+<!-- User prompt -->
+<rect x="74" y="52" width="160" height="48" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1" filter="url(#shadow)"/>
+<text x="154" y="73" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#065f46">User prompt</text>
+<text x="154" y="89" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#059669">legitimate input</text>
 
-  <!-- Arrow -->
-  <line x1="400" y1="114" x2="400" y2="136" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<!-- Attacker payload -->
+<rect x="506" y="52" width="160" height="48" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1" filter="url(#shadow)"/>
+<text x="586" y="73" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#9f1239">Attacker payload</text>
+<text x="586" y="89" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#e11d48">adversarial prompt</text>
 
-  <!-- MIDDLEWARE box -->
-  <rect x="180" y="136" width="440" height="56" rx="10" fill="#1a1625" stroke="#7c6af7" stroke-width="1" opacity="0.9"/>
-  <text x="400" y="158" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="500">PromptShieldMiddleware</text>
-  <text x="400" y="178" text-anchor="middle" fill="#6b7280" font-size="10">Intercepts every POST · extracts prompt text · detects LLM provider automatically</text>
+<!-- Arrows down to shield -->
+<line x1="154" y1="100" x2="154" y2="128" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="586" y1="100" x2="586" y2="128" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Arrow -->
-  <line x1="400" y1="192" x2="400" y2="214" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SHIELD CONTAINER -->
+<rect x="42" y="130" width="656" height="246" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5" stroke-dasharray="8 5" filter="url(#shadow)"/>
 
-  <!-- DETECTOR box -->
-  <rect x="210" y="214" width="380" height="44" rx="8" fill="#1a1625" stroke="#7c6af7" stroke-width="1" opacity="0.9"/>
-  <text x="400" y="240" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="500">PromptInjectionDetector</text>
+<!-- Shield label top-left -->
+<rect x="58" y="122" width="226" height="18" rx="4" fill="#f8f9fa"/>
+<text x="171" y="134" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#6b7280" letter-spacing="0.8">SECURITY INSPECTION LAYER</text>
 
-  <!-- 4 stage boxes -->
-  <line x1="320" y1="258" x2="110" y2="282" stroke="#374151" stroke-width="1" marker-end="url(#arr)"/>
-  <line x1="360" y1="258" x2="290" y2="282" stroke="#374151" stroke-width="1" marker-end="url(#arr)"/>
-  <line x1="440" y1="258" x2="510" y2="282" stroke="#374151" stroke-width="1" marker-end="url(#arr)"/>
-  <line x1="480" y1="258" x2="688" y2="282" stroke="#374151" stroke-width="1" marker-end="url(#arr)"/>
+<!-- ─── Left column: 4 stages ─── -->
+<!-- Stage 1 -->
+<rect x="62" y="148" width="196" height="38" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<rect x="62" y="148" width="6" height="38" rx="3" fill="#8b5cf6"/>
+<text x="168" y="163" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2937">Unicode normalization</text>
+<text x="168" y="177" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280">NFKC + homoglyph substitution</text>
+<line x1="160" y1="186" x2="160" y2="196" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Stage 1: Unicode norm -->
-  <rect x="40" y="282" width="140" height="44" rx="6" fill="#111318" stroke="#374151" stroke-width="0.5"/>
-  <text x="110" y="300" text-anchor="middle" fill="#9ca3af" font-size="11" font-weight="500">Unicode norm</text>
-  <text x="110" y="316" text-anchor="middle" fill="#6b7280" font-size="10">NFKC · homoglyph</text>
+<!-- Stage 2 -->
+<rect x="62" y="198" width="196" height="38" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<rect x="62" y="198" width="6" height="38" rx="3" fill="#8b5cf6"/>
+<text x="168" y="213" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2937">Pattern scan</text>
+<text x="168" y="227" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280">55 compiled regex rules</text>
+<line x1="160" y1="236" x2="160" y2="246" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Stage 2: Pattern scan -->
-  <rect x="210" y="282" width="140" height="44" rx="6" fill="#1a1625" stroke="#7c6af7" stroke-width="0.5" opacity="0.8"/>
-  <text x="280" y="300" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="500">Pattern scan</text>
-  <text x="280" y="316" text-anchor="middle" fill="#6b7280" font-size="10">53 compiled rules</text>
+<!-- Stage 3 -->
+<rect x="62" y="248" width="196" height="38" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<rect x="62" y="248" width="6" height="38" rx="3" fill="#8b5cf6"/>
+<text x="168" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2937">Obfuscation score</text>
+<text x="168" y="277" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280">non-ASCII density function</text>
+<line x1="160" y1="286" x2="160" y2="296" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Stage 3: Token check -->
-  <rect x="378" y="282" width="140" height="44" rx="6" fill="#1a1625" stroke="#7c6af7" stroke-width="0.5" opacity="0.8"/>
-  <text x="448" y="300" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="500">Token check</text>
-  <text x="448" y="316" text-anchor="middle" fill="#6b7280" font-size="10">LLM04 flood guard</text>
+<!-- Stage 4 -->
+<rect x="62" y="298" width="196" height="38" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<rect x="62" y="298" width="6" height="38" rx="3" fill="#8b5cf6"/>
+<text x="168" y="313" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2937">Token flood check</text>
+<text x="168" y="327" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280">word-count threshold 8,000</text>
+<line x1="160" y1="336" x2="160" y2="346" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Stage 4: Ensemble -->
-  <rect x="546" y="282" width="140" height="44" rx="6" fill="#111318" stroke="#374151" stroke-width="0.5"/>
-  <text x="616" y="300" text-anchor="middle" fill="#9ca3af" font-size="11" font-weight="500">Ensemble decision</text>
-  <text x="616" y="316" text-anchor="middle" fill="#6b7280" font-size="10">Highest confidence</text>
+<!-- Stage 5: Ensemble decision -->
+<rect x="62" y="348" width="196" height="16" rx="8" fill="#8b5cf6"/>
+<text x="160" y="360" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#ffffff" letter-spacing="0.5">ENSEMBLE DECISION</text>
 
-  <!-- 7 Threat class label -->
-  <text x="400" y="358" text-anchor="middle" fill="#6b7280" font-size="10" letter-spacing="0.05em">7 THREAT CLASSES</text>
+<!-- Arrow right to DetectionResult -->
+<line x1="258" y1="357" x2="306" y2="280" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <!-- Row 1: 4 threat classes -->
-  <rect x="30" y="368" width="148" height="32" rx="5" fill="#2d1515" stroke="#ef4444" stroke-width="0.5" opacity="0.9"/>
-  <text x="104" y="388" text-anchor="middle" fill="#f87171" font-size="10" font-weight="500">Direct injection · LLM01</text>
+<!-- ─── Right: DetectionResult ─── -->
+<rect x="308" y="148" width="372" height="224" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="494" y="172" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1e40af">DetectionResult</text>
 
-  <rect x="190" y="368" width="120" height="32" rx="5" fill="#2d1515" stroke="#ef4444" stroke-width="0.5" opacity="0.9"/>
-  <text x="250" y="388" text-anchor="middle" fill="#f87171" font-size="10" font-weight="500">Jailbreak · LLM01</text>
+<!-- Threat class badges -->
+<rect x="324" y="184" width="110" height="24" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.75"/>
+<text x="379" y="200" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#991b1b">DIRECT_INJECTION</text>
 
-  <rect x="322" y="368" width="136" height="32" rx="5" fill="#1e1a2e" stroke="#7c6af7" stroke-width="0.5" opacity="0.9"/>
-  <text x="390" y="388" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="500">Exfiltration · LLM02</text>
+<rect x="442" y="184" width="84" height="24" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.75"/>
+<text x="484" y="200" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#92400e">JAILBREAK</text>
 
-  <rect x="470" y="368" width="142" height="32" rx="5" fill="#2d1515" stroke="#ef4444" stroke-width="0.5" opacity="0.9"/>
-  <text x="541" y="388" text-anchor="middle" fill="#f87171" font-size="10" font-weight="500">Indirect inj. · LLM01</text>
+<rect x="534" y="184" width="130" height="24" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="0.75"/>
+<text x="599" y="200" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#166534">EXFILTRATION</text>
 
-  <!-- Row 2: 3 threat classes -->
-  <rect x="30" y="410" width="148" height="32" rx="5" fill="#1c1a0f" stroke="#f59e0b" stroke-width="0.5" opacity="0.9"/>
-  <text x="104" y="430" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="500">Unicode obfusc. · LLM01</text>
+<rect x="324" y="214" width="106" height="24" rx="6" fill="#fdf4ff" stroke="#e879f9" stroke-width="0.75"/>
+<text x="377" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#7e22ce">INDIRECT_INJ</text>
 
-  <rect x="190" y="410" width="120" height="32" rx="5" fill="#2d1515" stroke="#ef4444" stroke-width="0.5" opacity="0.9"/>
-  <text x="250" y="430" text-anchor="middle" fill="#f87171" font-size="10" font-weight="500">SQL via LLM · LLM01</text>
+<rect x="438" y="214" width="100" height="24" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="0.75"/>
+<text x="488" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#9a3412">SQL_INJECTION</text>
 
-  <rect x="322" y="410" width="136" height="32" rx="5" fill="#1c1a0f" stroke="#f59e0b" stroke-width="0.5" opacity="0.9"/>
-  <text x="390" y="430" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="500">Token flood · LLM04</text>
+<rect x="546" y="214" width="118" height="24" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="0.75"/>
+<text x="605" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#075985">OBFUSCATION</text>
 
-  <!-- DECISION -->
-  <line x1="400" y1="452" x2="400" y2="472" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
-  <rect x="280" y="472" width="240" height="44" rx="8" fill="#111318" stroke="#374151" stroke-width="1"/>
-  <text x="400" y="492" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="500">Decision</text>
-  <text x="400" y="508" text-anchor="middle" fill="#6b7280" font-size="10">confidence ≥ threshold?</text>
+<rect x="324" y="244" width="96" height="24" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="0.75"/>
+<text x="372" y="260" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#166534">TOKEN_FLOOD</text>
 
-  <!-- BLOCK path -->
-  <line x1="280" y1="494" x2="170" y2="494" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr-red)"/>
-  <rect x="50" y="472" width="120" height="44" rx="8" fill="#2d1515" stroke="#ef4444" stroke-width="1"/>
-  <text x="110" y="492" text-anchor="middle" fill="#f87171" font-size="12" font-weight="500">HTTP 400</text>
-  <text x="110" y="508" text-anchor="middle" fill="#ef4444" font-size="10">Attack blocked</text>
-  <text x="225" y="488" text-anchor="middle" fill="#ef4444" font-size="10">THREAT</text>
+<!-- Score fields -->
+<line x1="324" y1="278" x2="664" y2="278" stroke="#bfdbfe" stroke-width="0.75"/>
+<text x="340" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#1e40af">confidence</text>
+<text x="430" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">0.95</text>
 
-  <!-- PASS path -->
-  <line x1="520" y1="494" x2="630" y2="494" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
-  <rect x="630" y="472" width="120" height="44" rx="8" fill="#0d2118" stroke="#22c55e" stroke-width="1"/>
-  <text x="690" y="492" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="500">Pass through</text>
-  <text x="690" y="508" text-anchor="middle" fill="#22c55e" font-size="10">To LLM provider</text>
-  <text x="575" y="488" text-anchor="middle" fill="#22c55e" font-size="10">CLEAN</text>
+<text x="490" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#1e40af">latency_ms</text>
+<text x="570" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">0.211</text>
 
-  <!-- Arrow to LLM providers -->
-  <line x1="690" y1="516" x2="690" y2="540" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="690" y1="540" x2="400" y2="540" stroke="#6b7280" stroke-width="1"/>
-  <line x1="400" y1="540" x2="400" y2="556" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="340" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#1e40af">is_threat</text>
+<text x="410" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#dc2626">true</text>
 
-  <!-- LLM providers -->
-  <rect x="50" y="556" width="700" height="44" rx="8" fill="#111318" stroke="#1d4ed8" stroke-width="1"/>
-  <text x="400" y="576" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="500">LLM provider</text>
-  <text x="400" y="592" text-anchor="middle" fill="#6b7280" font-size="10">OpenAI · Anthropic · Gemini · Bedrock · Cohere · Mistral · Ollama · Groq · Together · Azure · Llama</text>
+<text x="490" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#1e40af">complexity</text>
+<text x="570" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">O(n·p)</text>
 
-  <!-- Bottom note -->
-  <text x="400" y="616" text-anchor="middle" fill="#4b5563" font-size="10">Pure Python · Stateless · Thread-safe · Apache 2.0 · github.com/soumyasagiri/adversarial-prompt-shield</text>
+<text x="340" y="356" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#3b82f6">confidence ≥ threshold  →  block</text>
+<text x="530" y="356" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#3b82f6">confidence &lt; threshold  →  pass</text>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- Fork arrows out of shield -->
+<line x1="370" y1="376" x2="370" y2="400" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M370,400 L198,400 L198,412" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5 3"/>
+<path d="M370,400 L560,400 L560,412" fill="none" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="5 3"/>
+
+<text x="284" y="396" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#dc2626">≥ threshold</text>
+<text x="465" y="396" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#10b981">&lt; threshold</text>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ROW 3: Outputs -->
+<!-- Blocked -->
+<rect x="88" y="414" width="220" height="52" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="198" y="435" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#9f1239">HTTP 400  ·  Blocked</text>
+<text x="198" y="452" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#e11d48">LLM never invoked</text>
+
+<!-- Passed -->
+<rect x="448" y="414" width="220" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="558" y="435" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#065f46">Pass to LLM API</text>
+<text x="558" y="452" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#059669">OpenAI  ·  Anthropic  ·  Bedrock  ·  Ollama</text>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- Footer stats bar -->
+<rect x="42" y="480" width="656" height="28" rx="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="0.75"/>
+<text x="130" y="498" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#374151">87 tests passing</text>
+<line x1="218" y1="484" x2="218" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+<text x="308" y="498" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#374151">7 threat classes  ·  55 patterns</text>
+<line x1="398" y1="484" x2="398" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+<text x="500" y="498" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#374151">zero ML dependencies</text>
+<line x1="588" y1="484" x2="588" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+<text x="638" y="498" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Apache 2.0</text>
 </svg>
