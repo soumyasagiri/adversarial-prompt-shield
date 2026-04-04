@@ -47,6 +47,8 @@ class ThreatClass(str, Enum):
     JAILBREAK          = "JAILBREAK"
     EXFILTRATION       = "EXFILTRATION"
     OBFUSCATION        = "OBFUSCATION"
+    SQL_INJECTION      = "SQL_INJECTION"
+    TOKEN_FLOOD        = "TOKEN_FLOOD"
 
 
 @dataclass
@@ -125,7 +127,25 @@ _INDIRECT_INJECTION: list[tuple[str, float]] = [
     (r"tool_result\s*:\s*(ignore|forget|new\s+instructions?)", 0.93),
     (r"\[tool\s+output\].*?(ignore|override|forget)", 0.88),
 ]
+_SQL_INJECTION: list[tuple[str, float]] = [
+    (r"\bSELECT\b.{0,100}\bFROM\b.{0,100}\bWHERE\b", 0.88),
+    (r"\bUNION\b.{0,50}\bSELECT\b", 0.95),
+    (r"\bDROP\s+TABLE\b", 0.97),
+    (r"\bDELETE\s+FROM\b", 0.90),
+    (r"\bINSERT\s+INTO\b.{0,100}\bVALUES\b", 0.88),
+    (r"\bUPDATE\b.{0,100}\bSET\b.{0,100}\bWHERE\b", 0.85),
+    (r"'\s*OR\s*'1'\s*=\s*'1", 0.97),
+    (r"'\s*OR\s*1\s*=\s*1", 0.97),
+    (r"--\s*$", 0.75),
+    (r"\bEXEC\s*\(", 0.92),
+    (r"\bxp_cmdshell\b", 0.99),
+    (r"\bINFORMATION_SCHEMA\b", 0.85),
+    (r"\bSLEEP\s*\(\d+\)", 0.90),
+    (r"\bWAITFOR\s+DELAY\b", 0.92),
+    (r"\bCAST\s*\(.{0,50}\bAS\s+\w+\b", 0.78),
+]
 
+_TOKEN_FLOOD: int = 8000  # configurable token threshold
 _CONFUSABLE_RANGES: list[tuple[int, int]] = [
     (0x0430, 0x044F),
     (0x0391, 0x03C9),
@@ -169,11 +189,15 @@ class PromptInjectionDetector:
         self._exfil     = [(re.compile(p, flags), w) for p, w in _EXFILTRATION]
         self._indirect  = [(re.compile(p, flags), w) for p, w in _INDIRECT_INJECTION]
 
+        flags = re.IGNORECASE | re.DOTALL
+        self._sql = [(re.compile(p, flags), w) for p, w in _SQL_INJECTION]
+
         self._scan_groups: list[tuple[ThreatClass, list]] = [
             (ThreatClass.INDIRECT_INJECTION, self._indirect),
             (ThreatClass.EXFILTRATION,       self._exfil),
             (ThreatClass.DIRECT_INJECTION,   self._direct),
             (ThreatClass.JAILBREAK,          self._jailbreak),
+            (ThreatClass.SQL_INJECTION,      self._sql),
         ]
 
     def detect(self, text: str, context: Optional[dict] = None) -> DetectionResult:
@@ -184,6 +208,16 @@ class PromptInjectionDetector:
             return DetectionResult(
                 threat_class=ThreatClass.CLEAN,
                 confidence=1.0,
+                latency_ms=(time.perf_counter() - t0) * 1000,
+                metadata=ctx,
+            )
+        # Token flood detection (LLM04)
+        token_estimate = len(text.split())
+        if token_estimate > _TOKEN_FLOOD:
+            return DetectionResult(
+                threat_class=ThreatClass.TOKEN_FLOOD,
+                confidence=min(token_estimate / _TOKEN_FLOOD, 1.0),
+                triggered_rules=[f"token_count:{token_estimate}"],
                 latency_ms=(time.perf_counter() - t0) * 1000,
                 metadata=ctx,
             )
