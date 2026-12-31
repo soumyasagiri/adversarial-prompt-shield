@@ -34,7 +34,7 @@ This is not a theoretical attack. It is the first thing red teams try. It is the
 ## Install
 
 ```bash
-pip install adversarial-prompt-shield
+pip install "git+https://github.com/soumyasagiri/adversarial-prompt-shield"
 ```
 
 Python 3.10+. No ML dependencies. Zero external services. Works anywhere Python runs.
@@ -308,6 +308,16 @@ Performance SLAs enforced in CI: single input under 5ms, 300-repetition input un
 | `model-shield` | In development | Detects model distillation and extraction attempts. Covers LLM10. |
 | `privyenigma` | In development | PII/PHI detection and redaction for LLM pipelines. Covers LLM06. |
 | `grc-rosetta` | In development | Cross-framework GRC control mapping for AI governance. Covers LLM09. |
+
+---
+
+## Credit and reuse
+
+Created by [Soumya Sagiri](https://github.com/soumyasagiri).
+
+You may use, change, and share this work under the Apache License 2.0. If you redistribute it or a modified version, the license requires you to keep the copyright and attribution notices, include the license, carry forward the attribution in [`NOTICE`](NOTICE), and mark the files you changed.
+
+If you use this in a product, paper, or talk, please cite it using [`CITATION.cff`](CITATION.cff).
 
 ---
 

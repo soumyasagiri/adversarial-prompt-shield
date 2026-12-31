@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: Apache-2.0
+# Source: https://github.com/soumyasagiri/adversarial-prompt-shield
 """
 adversarial-prompt-shield
 ==========================
@@ -16,7 +19,7 @@ Quick start
 from .detector import DetectionResult, PromptInjectionDetector, ThreatClass
 from .middleware import PromptShieldMiddleware
 
-__version__ = "1.2.0"
+__version__ = "1.3.1"
 __author__  = "Soumya Sagiri"
 __license__ = "Apache-2.0"
 

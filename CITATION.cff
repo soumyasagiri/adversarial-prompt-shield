@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "adversarial-prompt-shield"
+type: software
+authors:
+  - family-names: Sagiri
+    given-names: Soumya
+license: Apache-2.0
+version: "1.3.1"
+repository-code: "https://github.com/soumyasagiri/adversarial-prompt-shield"

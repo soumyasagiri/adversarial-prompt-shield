@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: Apache-2.0
+# Source: https://github.com/soumyasagiri/adversarial-prompt-shield
 """
 adversarial-prompt-shield · detector.py
 ========================================
