@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [1.3.1]
+
+### Fixed
+- README install command, which pointed to a package that was never published
+- Empty CI workflow; tests now run on Python 3.10, 3.11 and 3.12
+- Package version, which still said 1.2.0 after the v1.3.0 tag
+
+### Added
+- Full Apache 2.0 license text, `NOTICE`, `CITATION.cff`, and copyright headers
+
+---
+
 ## [1.2.0] — 2026-04-03
 
 ### Added
